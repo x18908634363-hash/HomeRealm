@@ -1,0 +1,1 @@
+import{c as a,j as e,b as r}from"./index-Dm3Egr_D.js";function o({type:t}){const{content:n}=a(t);return e.jsx(r,{login:!0,headerAction:e.jsx("a",{className:"th-button th-button-outline",href:"/login",children:"返回首页"}),children:e.jsx("div",{className:"th-panel agreement-page",children:n})})}export{o as default};

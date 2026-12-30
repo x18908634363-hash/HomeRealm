@@ -1,0 +1,3 @@
+# Only needed for the optional --optimize-images build of the static site.
+# The local server and the normal static build use only the Python standard library.
+Pillow>=10

@@ -1,0 +1,55 @@
+{
+ "items": [
+  {
+   "id": "8f722249-61dc-459d-83a9-5245b57a9d48",
+   "layoutId": "50ac9112-d58c-4e17-a83c-69053c453fb9",
+   "style": "new_chinese",
+   "structureType": "brick_concrete",
+   "title": "2 层 2 开间",
+   "layoutName": "布局 1",
+   "floors": 2,
+   "bayType": "2",
+   "buildingType": "single",
+   "widthMm": 8520,
+   "depthMm": 10520,
+   "coverImageId": "337b3ef1-003a-4c58-83dd-a56adc2e0d21",
+   "coverImageUrl": "/api/facade-effect-images/337b3ef1-003a-4c58-83dd-a56adc2e0d21",
+   "imageCount": 1,
+   "sortOrder": 1
+  },
+  {
+   "id": "86367218-096f-4454-8e59-fad53e693f2a",
+   "layoutId": "64911382-cbf3-4a76-b3ac-8376ad758385",
+   "style": "new_chinese",
+   "structureType": "brick_concrete",
+   "title": "2 层 3 开间",
+   "layoutName": "布局 1",
+   "floors": 2,
+   "bayType": "3",
+   "buildingType": "single",
+   "widthMm": 10520,
+   "depthMm": 10720,
+   "coverImageId": "9cfef882-4e40-4942-9c24-010117425d15",
+   "coverImageUrl": "/api/facade-effect-images/9cfef882-4e40-4942-9c24-010117425d15",
+   "imageCount": 1,
+   "sortOrder": 2
+  },
+  {
+   "id": "b8aaba73-000d-4105-96e6-a1673665a901",
+   "layoutId": "f6520e30-bc69-4d7d-a845-8e5232cc97a3",
+   "style": "new_chinese",
+   "structureType": "brick_concrete",
+   "title": "3 层 3 开间",
+   "layoutName": "布局 1",
+   "floors": 3,
+   "bayType": "3",
+   "buildingType": "single",
+   "widthMm": 10520,
+   "depthMm": 10520,
+   "coverImageId": "35bc2311-acbe-4aac-ba14-cd35427583dd",
+   "coverImageUrl": "/api/facade-effect-images/35bc2311-acbe-4aac-ba14-cd35427583dd",
+   "imageCount": 1,
+   "sortOrder": 3
+  }
+ ]
+}

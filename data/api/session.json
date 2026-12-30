@@ -1,0 +1,41 @@
+{
+ "user": {
+  "id": "2dcb9e33-cb96-44d7-92ef-1c97762a2500",
+  "phone": "",
+  "role": "user",
+  "roles": [
+   "user"
+  ],
+  "mustChangePassword": false,
+  "storeMembership": null,
+  "projectAccess": {
+   "source": "account",
+   "validUntil": null,
+   "canWrite": true
+  },
+  "adminAccess": {
+   "canEnter": false,
+   "isSuperAdmin": false,
+   "permissionsVersion": "v41"
+  },
+  "service": {
+   "personalPlan": null,
+   "tier": "free",
+   "features": [],
+   "projectLimit": 3,
+   "seats": 1,
+   "expiresAt": null,
+   "needsPassword": false,
+   "online": true,
+   "brand": null,
+   "logo": null,
+   "managed": false,
+   "owner": false
+  },
+  "name": "HomeRealm 用户"
+ },
+ "session": {
+  "id": "77d50093-8387-463a-b0b9-f2b7598cd993",
+  "expiresAt": "2027-01-06T13:39:21.844Z"
+ }
+}

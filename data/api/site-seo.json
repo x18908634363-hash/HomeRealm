@@ -1,0 +1,37 @@
+{
+ "version": 3,
+ "config": {
+  "name": "筑境",
+  "alternateName": "HomeRealm",
+  "origin": "",
+  "title": "筑境 HomeRealm · 乡村住宅设计工作台",
+  "description": "筑境 HomeRealm 是一款专注自建房平面布局、立面装饰与三维表达的乡村住宅设计工具。",
+  "keywords": "自建房设计、乡村住宅设计、平面布局、立面装饰、三维设计",
+  "logo": "",
+  "favicon": "",
+  "image": "/api/site-seo/images/zhujing-og.webp",
+  "allowIndex": false,
+  "sitemap": false,
+  "pages": {
+   "home": {
+    "title": "",
+    "description": "",
+    "keywords": "",
+    "image": ""
+   },
+   "login": {
+    "title": "筑境 HomeRealm",
+    "description": "",
+    "keywords": "",
+    "image": ""
+   }
+  },
+  "verification": {
+   "baidu": "",
+   "bing": "",
+   "google": "",
+   "so360": "",
+   "sogou": ""
+  }
+ }
+}

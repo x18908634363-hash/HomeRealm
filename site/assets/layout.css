@@ -1,0 +1,891 @@
+/* ==========================================================================
+   筑境 HomeRealm — workspace layout
+   A new spatial system: left sidebar shell, dashboard home, list projects,
+   split plan picker, staged wizard, and a rail-based editor.
+   Desktop only; narrow screens keep the compact vertical layout.
+   ========================================================================== */
+
+@media (min-width: 1100px) {
+
+  /* ---------------------------------------------------------------
+     1. App shell → left brand sidebar + content column
+     --------------------------------------------------------------- */
+  .th-shell:not(.th-guide-page) {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: var(--th-viewport, 100dvh);
+    overflow: hidden;
+  }
+
+  .th-shell:not(.th-guide-page) > .th-header {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 232px;
+    height: auto;
+    flex: initial;
+    position: relative;
+    overflow: hidden;
+    z-index: 20;
+    padding: 0;
+    background: linear-gradient(180deg, #fffdf9 0%, #f3eadc 100%) !important;
+    border-right: 1px solid hsl(177 24% 20% / 0.12);
+    border-bottom: 0;
+    box-shadow: 14px 0 40px hsl(176 34% 16% / 0.06);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .th-shell:not(.th-guide-page) > .th-header::before {
+    height: 4px;
+    padding: 0;
+    margin: 0;
+    visibility: visible;
+    display: block;
+    inset: 0 0 auto 0;
+    background: linear-gradient(90deg, var(--zj-copper), var(--zj-teal-soft) 72%, transparent);
+    opacity: 1;
+  }
+
+  .th-shell:not(.th-guide-page) > .th-header::after {
+    content: "";
+    position: absolute;
+    left: -42px;
+    bottom: 58px;
+    width: 310px;
+    height: 232px;
+    background: url(/assets/brand-mark.svg) center / contain no-repeat;
+    opacity: 0.06;
+    transform: rotate(-7deg);
+    pointer-events: none;
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    height: 100%;
+    max-width: none;
+    padding: 34px 20px 22px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    width: 100%;
+    min-height: 0;
+    text-decoration: none;
+  }
+
+  .th-shell:not(.th-guide-page) .th-brand-mark {
+    width: 56px;
+    height: 42px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-brand strong {
+    font-size: 32px;
+    line-height: 1.08;
+    letter-spacing: 0.17em;
+  }
+
+  .th-shell:not(.th-guide-page) .th-brand small {
+    margin-top: 7px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-actions {
+    margin-top: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    padding-top: 18px;
+    border-top: 1px solid hsl(177 24% 20% / 0.1);
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-actions::before {
+    content: "自建房设计工作台";
+    display: block;
+    margin: 0 0 5px;
+    color: hsl(177 10% 38% / 0.8);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.17em;
+    white-space: nowrap;
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-actions .th-button,
+  .th-shell:not(.th-guide-page) .th-header-actions > button,
+  .th-shell:not(.th-guide-page) .th-header-actions > a {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 13px;
+    gap: 8px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-actions .th-guide-trigger > span {
+    display: inline;
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-actions .th-guide-divider {
+    display: none;
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-actions button.th-fullscreen {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    gap: 8px;
+    border-radius: 13px;
+    background: hsl(177 30% 22% / 0.06);
+  }
+
+  .th-shell:not(.th-guide-page) .th-header-actions button.th-fullscreen::after {
+    content: "进入全屏";
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .th-shell:not(.th-guide-page) > .th-main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    background: transparent;
+  }
+
+  .th-shell:not(.th-guide-page) > .th-footer {
+    grid-column: 2;
+    grid-row: 2;
+    background: transparent;
+    border-top: 1px solid hsl(177 24% 20% / 0.1);
+    color: hsl(177 10% 36% / 0.8);
+    letter-spacing: 0.07em;
+  }
+
+  /* ---------------------------------------------------------------
+     2. Home → full-width start banner, single project strip, gallery
+     --------------------------------------------------------------- */
+  .th-shell:not(.th-guide-page) .th-workbench {
+    --th-gutter: 40px;
+    width: 100%;
+    padding-block: 28px 26px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-create {
+    width: 100%;
+    height: 216px;
+    padding: 18px;
+    border-radius: 26px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-create .th-workbench-copy {
+    inset: auto 76px 16px 20px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-create .th-workbench-copy h1 {
+    font-size: 28px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-tag {
+    top: 28px;
+    right: 20px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-projects {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    height: auto;
+    min-height: 92px;
+    padding: 14px 20px;
+    border-radius: 20px;
+    background:
+      radial-gradient(300px 180px at 100% 100%, hsl(32 38% 60% / 0.12), transparent 70%),
+      linear-gradient(120deg, #fffdf9 0%, #faf4e9 100%);
+    box-shadow: 0 12px 30px hsl(176 34% 16% / 0.06);
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-project-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-project-top .th-icon-tile {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-latest {
+    margin: 0;
+    padding: 9px 14px;
+    min-height: 58px;
+    border-radius: 13px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-project-link {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 0;
+    padding-left: 18px;
+    border-left: 1px solid hsl(177 24% 20% / 0.1);
+    min-width: 170px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-project-link p {
+    display: none;
+  }
+
+  .th-shell:not(.th-guide-page) .th-workbench-project-link h2 {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .th-shell:not(.th-guide-page) .th-recent {
+    margin-top: 28px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-showcase-heading {
+    margin-bottom: 14px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-showcase-track {
+    gap: 16px;
+  }
+
+  /* ---------------------------------------------------------------
+     3. Projects → scannable project rows
+     --------------------------------------------------------------- */
+  .th-shell:not(.th-guide-page) .th-project-list {
+    --th-gutter: 40px;
+    padding-block: 26px 30px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    margin: 0 -10px 16px;
+    padding: 10px;
+    border-radius: 18px;
+    background: hsl(38 48% 96% / 0.88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 6px 22px hsl(176 34% 16% / 0.05);
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-heading h1 {
+    font-size: 25px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-card {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    min-height: 160px;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-card > .th-project-cover {
+    width: 248px;
+    height: 160px;
+    border-radius: 0;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-cover .th-image,
+  .th-shell:not(.th-guide-page) .th-project-cover .th-image-fallback {
+    width: 100%;
+    height: 100%;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-cover .th-image img {
+    object-fit: cover;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-link {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 24px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-name-row {
+    align-items: center;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-name-row h2 {
+    font-size: 21px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-project-caption {
+    font-size: 13px;
+  }
+
+  /* ---------------------------------------------------------------
+     4. Layout picker → left brief column, right card field
+     --------------------------------------------------------------- */
+  .th-shell:not(.th-guide-page) .th-layout-page {
+    --th-gutter: 40px;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 28px;
+    row-gap: 0;
+    align-items: start;
+    align-content: start;
+    padding-block: 26px 28px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-page > .th-layout-heading {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-title h1 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-filters {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-page > .th-layout-notice {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px 15px;
+    border: 1px solid hsl(177 24% 20% / 0.1);
+    border-radius: 15px;
+    background: hsl(177 30% 24% / 0.045);
+    line-height: 1.6;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-page > .th-layout-error {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-page > .th-layout-scroll {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    gap: 16px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-layout-page > .th-grid-more {
+    grid-column: 2;
+    grid-row: 4;
+    margin-top: 18px;
+  }
+
+  /* ---------------------------------------------------------------
+     5. Intake → dark brief panel + form panel
+     --------------------------------------------------------------- */
+  .th-shell:not(.th-guide-page) .th-intake {
+    --th-gutter: 40px;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-block: 26px 30px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-intake-card {
+    display: grid;
+    grid-template-columns: 286px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .th-shell:not(.th-guide-page) .th-intake-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 16px;
+    min-height: 100%;
+    padding: 28px 24px;
+    border-radius: 22px;
+    color: #f6f1e7;
+    background:
+      radial-gradient(220px 180px at 90% 0%, rgb(199 156 105 / 0.3), transparent 70%),
+      linear-gradient(145deg, #2a6660 0%, #1e4d49 48%, #143a37 100%);
+    box-shadow: 0 18px 40px hsl(176 36% 14% / 0.18);
+  }
+
+  .th-shell:not(.th-guide-page) .th-intake-heading .th-icon-tile {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    color: #f6f1e7;
+    background: rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+
+  .th-shell:not(.th-guide-page) .th-intake-heading h1 {
+    color: #fffaf0;
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+  }
+
+  .th-shell:not(.th-guide-page) .th-intake-heading p {
+    color: rgb(246 241 231 / 0.72);
+    line-height: 1.7;
+    font-size: 13px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-intake-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding: 26px;
+    border: 1px solid hsl(177 24% 20% / 0.1);
+    border-radius: 22px;
+    background: #fffdf9;
+    box-shadow: 0 18px 40px hsl(176 34% 16% / 0.07);
+  }
+
+  .th-shell:not(.th-guide-page) .th-intake-actions {
+    margin-top: 22px;
+  }
+
+  /* ---------------------------------------------------------------
+     6. Appearance → gallery left, sticky setup panel right
+     --------------------------------------------------------------- */
+  .th-shell:not(.th-guide-page) .th-wizard.th-wizard-grid {
+    --th-gutter: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: 20px;
+    padding-block: 26px 30px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-wizard-grid > .th-parameters {
+    order: 2;
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+
+  .th-shell:not(.th-guide-page) .th-wizard-grid > .th-facade {
+    order: 1;
+    min-width: 0;
+  }
+
+  .th-shell:not(.th-guide-page) .th-parameters .th-page-heading h1 {
+    font-size: 25px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-facade-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-facade-card {
+    border-radius: 14px;
+  }
+
+  .th-shell:not(.th-guide-page) .th-facade-card-preview {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Keep the tutorial callout in the new ink-teal palette, regardless of
+   which lazy CSS chunk loads last. */
+body .th-house-guide-hint {
+  --guide-tip: #123b38;
+  border-color: #7fa59f;
+  border-radius: 12px;
+  background: #123b38;
+  color: #f8f1e5;
+  box-shadow: 0 14px 34px rgb(6 24 22 / 0.38);
+}
+
+body .th-guide-hint-heading {
+  color: #d9b88a;
+}
+
+/* ==================================================================
+   7. Editor → vertical workspace rail, repositioned working panels
+   ================================================================== */
+@media (min-width: 1180px) {
+
+  .source-editor {
+    --zr-rail: 164px;
+    --zr-top: 58px;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--zr-rail) minmax(0, 1fr);
+    grid-template-rows: var(--zr-top) minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .source-editor::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--zr-top);
+    bottom: 0;
+    width: var(--zr-rail);
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(220px 260px at 0% 100%, rgb(199 156 105 / 0.1), transparent 72%),
+      linear-gradient(180deg, hsl(var(--surface)) 0%, hsl(var(--bg-3, var(--th-soft))) 100%);
+    border-right: 1px solid hsl(var(--border));
+    box-shadow: inset -1px 0 0 hsl(var(--surface) / 0.5);
+  }
+
+  .source-editor > .plan-header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: static !important;
+    height: var(--zr-top);
+    z-index: 30;
+    background: hsl(var(--surface) / 0.96);
+    border-bottom: 1px solid hsl(var(--border));
+    box-shadow: 0 8px 26px hsl(var(--shadow-hsl) / 0.06);
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .source-editor > .plan-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--zj-copper), var(--zj-teal-soft) 70%, transparent);
+    opacity: 1;
+  }
+
+  .source-editor .plan-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 100%;
+    max-width: none;
+    padding: 0 22px;
+  }
+
+  .source-editor .plan-header-project {
+    flex: 1 1 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .source-editor .plan-header-history {
+    margin-left: auto;
+    border-left: 1px solid hsl(var(--border));
+    padding-left: 10px;
+    gap: 4px;
+  }
+
+  .source-editor .plan-header-nav {
+    position: absolute;
+    left: 10px;
+    top: calc(var(--zr-top) + 18px);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    width: 144px;
+    padding: 8px;
+    border-radius: 18px;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--surface) / 0.94);
+    box-shadow: 0 14px 34px hsl(var(--shadow-hsl) / 0.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .source-editor .plan-header-nav::before {
+    content: "工作区";
+    display: block;
+    padding: 3px 10px 5px;
+    color: hsl(var(--muted));
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+  }
+
+  .source-editor .plan-header .plan-header-nav button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    padding: 0 11px;
+    border-radius: 12px;
+    color: hsl(var(--muted));
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .source-editor .plan-header .plan-header-nav button > span {
+    display: inline;
+  }
+
+  .source-editor .plan-header .plan-header-nav button:hover:not(:disabled) {
+    color: hsl(var(--fg));
+    background: hsl(var(--elevated));
+  }
+
+  .source-editor .plan-header .plan-header-nav button:is([aria-current="page"], [aria-expanded="true"]) {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-fg));
+    box-shadow: 0 6px 16px hsl(var(--accent) / 0.22);
+  }
+
+  .source-editor .plan-header-end {
+    position: absolute;
+    left: 10px;
+    bottom: 16px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 144px;
+  }
+
+  .source-editor .plan-header-end::before {
+    content: "工具";
+    display: block;
+    padding: 2px 10px 4px;
+    color: hsl(var(--muted));
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+  }
+
+  .source-editor .plan-header-end > .th-button,
+  .source-editor .plan-header-end > .th-guide-trigger,
+  .source-editor .plan-header-end > button.th-fullscreen {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 11px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+    background: hsl(var(--surface) / 0.72);
+    color: hsl(var(--muted));
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .source-editor .plan-header-end > .th-guide-trigger > span,
+  .source-editor .plan-header-end > .plan-header-design > span {
+    display: inline;
+  }
+
+  .source-editor .plan-header-end .plan-header-design b {
+    margin-left: auto;
+    color: hsl(var(--accent));
+  }
+
+  .source-editor .plan-header-end > .th-guide-trigger:hover,
+  .source-editor .plan-header-end > button.th-fullscreen:hover {
+    background: hsl(var(--elevated));
+    color: hsl(var(--fg));
+  }
+
+  .source-editor .plan-header-end > button.th-fullscreen::after {
+    content: "进入全屏";
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .source-editor .plan-header-end .th-guide-divider {
+    display: none;
+  }
+
+  .source-editor > .edit-layout {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .source-editor > .plan-save-conflict {
+    position: absolute;
+    top: var(--zr-top);
+    left: var(--zr-rail);
+    right: 0;
+    z-index: 35;
+  }
+
+  /* ---------- Plan mode: tools on the left, overview on the right ---------- */
+  .source-editor .plan-stage .plan-tool-rail.panel {
+    left: 16px !important;
+    right: auto !important;
+    top: 24px !important;
+  }
+
+  .source-editor .plan-stage .plan-mini-preview-position {
+    left: auto !important;
+    right: 16px !important;
+    top: 24px !important;
+  }
+
+  .source-editor .plan-stage .plan-furniture-card,
+  .source-editor .plan-stage .plan-furniture-card.compact {
+    left: auto !important;
+    right: 16px !important;
+    top: calc(24px + 188px + 12px) !important;
+  }
+
+  .source-editor .plan-stage .plan-floor-reference-controls {
+    border-radius: 12px;
+  }
+
+  .source-editor .plan-stage .plan-metrics-bar {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .source-editor .plan-stage .plan-zoom {
+    right: 16px;
+    bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .source-editor .plan-stage .plan-tutorial-card {
+    left: 50%;
+    bottom: 64px;
+  }
+
+  /* ---------- Facade mode: style panel on the right, dock on the left ---------- */
+  .source-editor .elevation-workspace {
+    flex-direction: row-reverse;
+  }
+
+  .source-editor .elevation-style-sidebar {
+    border-right: 0;
+    border-left: 1px solid var(--elevation-border);
+  }
+
+  .source-editor .elevation-style-sidebar[data-collapsed] {
+    left: auto;
+    right: var(--elevation-toolbar-inset);
+    border-left: 0;
+  }
+
+  .source-editor .elevation-dock {
+    left: 16px;
+    right: auto;
+    top: 16px;
+    max-height: calc(100% - 82px);
+    border-radius: 12px;
+  }
+
+  .source-editor .elevation-view-tools {
+    left: 50%;
+    right: auto;
+    top: 16px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .source-editor .elevation-style-sidebar[data-collapsed] + .elevation-stage .elevation-view-tools {
+    left: 50%;
+  }
+
+  .source-editor .elevation-zoom {
+    right: 16px;
+    bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .source-editor .elevation-stage > .plan-metrics-bar {
+    left: 16px;
+    bottom: 16px;
+  }
+}

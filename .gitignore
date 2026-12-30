@@ -1,0 +1,28 @@
+# Runtime project data (never publish user work)
+data/local-projects.json
+data/previews/
+data/tmp/
+data/debug/
+
+# Local static build output
+_site/
+_static/
+build/
+
+# Local authoring / QA records
+.hallmark/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

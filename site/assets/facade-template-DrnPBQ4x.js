@@ -1,0 +1,1 @@
+import{r as n}from"./facade-template-data-C0Fb7Au3.js";import{jZ as o}from"./layout-facade-styles-Vl8E4k36.js";function c(e){const{config:a,id:t,meta:r}=n(e);return{id:t,meta:r,config:{...a,...(a.layoutFacadeStyles||a.entrySteps)&&{entrySteps:o(a.entrySteps,a.facadeDecor,a.layoutFacadeStyles,!0)}}}}function d(e){return c(e).config}export{c as a,d as p};

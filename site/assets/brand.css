@@ -1,0 +1,714 @@
+/* ==========================================================================
+   筑境 HomeRealm — 品牌主题
+   Ink Teal / Warm Sand / Copper
+   Loaded last so it can restyle the original design tokens and key surfaces.
+   ========================================================================== */
+
+:root {
+  --zj-ink: #142a27;
+  --zj-teal: #1f4c49;
+  --zj-teal-deep: #143a37;
+  --zj-teal-soft: #2f6661;
+  --zj-copper: #b48552;
+  --zj-copper-light: #c79c69;
+  --zj-sand: #f6f1e7;
+  --zj-sand-deep: #eadfcb;
+  --zj-line: #d9cebc;
+  --zj-surface: #fffdf9;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --base: 38 40% 93%;
+  --paper: 38 40% 93%;
+  --surface: 40 55% 99%;
+  --elevated: 37 32% 89%;
+  --border: 35 20% 82%;
+  --input: 36 28% 87%;
+  --ring: 177 42% 21%;
+  --fg: 176 34% 12%;
+  --muted: 176 9% 36%;
+  --faint: 176 8% 47%;
+  --accent: 177 42% 21%;
+  --accent-fg: 0 0% 100%;
+  --info: 177 32% 30%;
+  --danger: 6 62% 45%;
+  --danger-fg: 0 0% 100%;
+  --success: 158 46% 28%;
+  --success-fg: 0 0% 100%;
+  --warning: 36 72% 47%;
+  --warning-fg: 36 45% 8%;
+  --hairline: 176 34% 14%;
+  --shadow-hsl: 176 34% 14%;
+  --room-living: 36 42% 91%;
+  --room-kitchen: 158 22% 89%;
+  --room-bath: 190 28% 89%;
+  --room-circulation: 38 18% 89%;
+  --room-utility: 30 20% 90%;
+  --room-other: 180 14% 91%;
+  --room-0: 36 42% 91%;
+  --room-1: 158 22% 89%;
+  --room-2: 190 28% 89%;
+  --room-3: 38 18% 89%;
+  --room-4: 30 20% 90%;
+  --plan-floor: 38 24% 94%;
+  --plan-furniture: 40 50% 99%;
+  --plan-furniture-soft: 38 20% 91%;
+  --plan-furniture-wood: 32 24% 84%;
+  --plan-furniture-ink: 176 12% 44%;
+  --plan-furniture-line: 176 10% 68%;
+  --plan-furniture-water: 190 40% 84%;
+}
+
+:where(.th-shell, .source-editor, .mbr) {
+  --th-paper-tone: 38 42% 93%;
+  --th-soft-tone: 36 34% 89%;
+  --th-line-tone: 35 20% 82%;
+  --th-tint-tone: 36 28% 86%;
+  --th-ink-tone: 176 34% 12%;
+  --th-muted-tone: 176 10% 36%;
+  --th-accent-tone: 177 42% 21%;
+  --th-paper: hsl(var(--th-paper-tone));
+  --th-soft: hsl(var(--th-soft-tone));
+  --th-surface: #fffdf9;
+  --th-line: hsl(var(--th-line-tone));
+  --th-tint: hsl(var(--th-tint-tone));
+  --th-ink: hsl(var(--th-ink-tone));
+  --th-muted: hsl(var(--th-muted-tone));
+  --th-accent: hsl(var(--th-accent-tone));
+}
+
+html,
+body {
+  background: #f4ecdf;
+}
+
+::selection {
+  background: hsl(177 42% 21% / 0.18);
+  color: var(--zj-ink);
+}
+
+.th-shell {
+  background:
+    radial-gradient(1100px 560px at 92% -12%, hsl(32 40% 62% / 0.16), transparent 64%),
+    radial-gradient(880px 520px at -8% 106%, hsl(177 36% 27% / 0.12), transparent 60%),
+    linear-gradient(180deg, #f9f4ea 0%, #f4ecdf 100%);
+  font-family: "Noto Sans SC Variable", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.th-main {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(177 18% 40% / 0.4) transparent;
+}
+
+/* ---------- Header / brand lockup ---------- */
+.th-header {
+  position: relative;
+  background: hsl(40 48% 96% / 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid hsl(177 24% 20% / 0.12);
+  box-shadow: 0 8px 28px hsl(176 34% 16% / 0.05);
+}
+
+.th-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--zj-copper) 0%, var(--zj-teal-soft) 46%, transparent 100%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.th-header-inner {
+  height: 64px;
+}
+
+.th-header-actions::before {
+  content: "自建房设计工作台";
+  margin-right: 14px;
+  color: hsl(177 14% 42% / 0.82);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.th-brand {
+  gap: 12px;
+  text-decoration: none;
+}
+
+.th-brand-mark {
+  width: 46px;
+  height: 35px;
+}
+
+.th-brand strong {
+  color: var(--zj-teal);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+}
+
+.th-brand small {
+  margin-top: 3px;
+  color: var(--zj-copper);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+button.th-fullscreen {
+  color: var(--zj-teal);
+  border-radius: 12px;
+}
+
+button.th-fullscreen:hover {
+  background: hsl(177 42% 21% / 0.08);
+}
+
+/* ---------- Footer ---------- */
+.th-footer {
+  background: var(--zj-teal-deep);
+  border-top: 0;
+  color: #e7d7bd;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.th-footer-inner {
+  min-height: 38px;
+}
+
+.th-footer a.th-footer-registration,
+.th-footer .th-footer-registration {
+  color: #cdb995;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Shared surfaces, controls, chips ---------- */
+.th-panel,
+.th-plan-card,
+.th-project-card,
+.th-showcase-card {
+  background: var(--th-surface);
+  border: 1px solid hsl(177 24% 20% / 0.1);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px hsl(176 34% 16% / 0.055);
+}
+
+.th-icon-tile {
+  color: var(--zj-teal);
+  border-radius: 12px;
+  background: linear-gradient(145deg, hsl(38 48% 92%), hsl(36 30% 86%));
+}
+
+.th-chip {
+  background: hsl(177 32% 24% / 0.08);
+  color: var(--zj-teal);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.th-button,
+.th-choice,
+.th-round-button,
+.th-icon-button,
+.th-back {
+  border-radius: 999px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.th-button {
+  padding: 6px 16px;
+}
+
+.th-button-outline,
+.th-button-soft {
+  background: hsl(40 55% 99% / 0.78);
+  border: 1px solid hsl(177 30% 22% / 0.16);
+  color: var(--zj-teal);
+}
+
+.th-button-primary,
+.th-button.th-primary {
+  background: var(--zj-teal);
+  color: #fff;
+}
+
+.th-button-primary:not(:disabled):hover,
+.th-button.th-primary:not(:disabled):hover {
+  background: var(--zj-teal-soft);
+  color: #fff;
+}
+
+.th-button-outline:not(:disabled):hover,
+.th-button-soft:not(:disabled):hover {
+  background: var(--zj-teal);
+  color: #fff;
+}
+
+.th-input,
+.th-input-group {
+  background: var(--th-surface);
+  border: 1px solid var(--th-line);
+  border-radius: 12px;
+}
+
+.th-input:focus,
+.th-input-group:focus-within {
+  border-color: var(--zj-teal-soft);
+  box-shadow: 0 0 0 4px hsl(177 42% 21% / 0.1);
+}
+
+.th-facade-card {
+  border-radius: 16px;
+  box-shadow: 0 10px 24px hsl(176 34% 16% / 0.06);
+}
+
+.th-facade-card-action {
+  border-radius: 999px;
+  background: rgb(255 252 246 / 0.94);
+  color: var(--zj-teal);
+  box-shadow: 0 4px 14px hsl(176 34% 16% / 0.12);
+}
+
+.th-facade-card-action:is(:hover, :focus-visible) {
+  background: var(--zj-teal);
+  color: #fff;
+}
+
+.th-guide-trigger {
+  border-radius: 999px;
+}
+
+.th-guide-trigger:hover {
+  background: hsl(177 42% 21% / 0.08);
+}
+
+/* ---------- Home workbench ---------- */
+.th-workbench-create {
+  background:
+    radial-gradient(420px 260px at 88% 10%, rgb(198 153 103 / 0.3), transparent 66%),
+    linear-gradient(138deg, #2a6660 0%, #1e4d49 46%, #143a37 100%) !important;
+  box-shadow: 0 22px 44px hsl(176 36% 14% / 0.22) !important;
+}
+
+.th-workbench-line {
+  color: rgb(243 226 202 / 0.3);
+}
+
+.th-workbench-plus {
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.th-workbench-tag {
+  background: rgb(7 27 26 / 0.46);
+  color: #f1e1c8;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.th-workbench-copy h1 {
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.th-workbench-copy p {
+  color: #eadcc5;
+}
+
+.th-workbench-arrow {
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.th-workbench-projects {
+  background:
+    radial-gradient(320px 220px at 100% 110%, hsl(32 38% 60% / 0.16), transparent 68%),
+    linear-gradient(130deg, #fffdf9 0%, #fbf5eb 100%);
+  border: 1px solid hsl(177 24% 20% / 0.1);
+  box-shadow: 0 14px 34px hsl(176 34% 16% / 0.07);
+}
+
+.th-workbench-latest {
+  background: hsl(177 30% 24% / 0.06);
+  border: 1px solid hsl(177 30% 24% / 0.07);
+  border-radius: 13px;
+  padding: 9px 13px;
+}
+
+.th-workbench-latest > span:last-child:not(:first-child) {
+  color: var(--zj-teal);
+  font-weight: 650;
+}
+
+.th-workbench-project-link .th-workbench-arrow {
+  background: hsl(177 30% 24% / 0.08);
+  color: var(--zj-teal);
+}
+
+.th-showcase-heading,
+.th-recent > .th-showcase-heading {
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Plan / layout picker ---------- */
+.th-layout-page {
+  padding-block: 18px 16px;
+}
+
+.th-layout-title h1,
+.th-layout-heading h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--zj-ink);
+}
+
+.th-layout-notice {
+  color: var(--th-muted);
+}
+
+.th-plan-card {
+  padding: 14px 14px 16px;
+}
+
+button.th-plan-card:not(.th-blank-plan):hover:not(:disabled),
+.th-plan-card:not(.th-blank-plan)[data-selected="true"] {
+  border-color: var(--zj-teal);
+  box-shadow: 0 0 0 1px var(--zj-teal), 0 18px 38px hsl(176 34% 16% / 0.12);
+}
+
+.th-plan-cover {
+  border-radius: 12px;
+  background: linear-gradient(155deg, #fbf6ec, #efe4d2);
+}
+
+.th-plan-cover .th-image,
+.th-blank-plan .th-plan-cover {
+  background: #fffdf9;
+  border-radius: 9px;
+}
+
+.th-plan-labels > .th-chip {
+  background: rgb(255 253 249 / 0.92);
+  color: var(--zj-teal);
+  box-shadow: 0 2px 8px hsl(176 34% 16% / 0.08);
+}
+
+.th-plan-card[data-selected="true"] .th-plan-labels > .th-chip:first-child {
+  background: var(--zj-teal);
+  color: #fff;
+}
+
+.th-plan-action {
+  color: var(--zj-teal);
+  font-weight: 650;
+}
+
+/* ---------- Project list ---------- */
+.th-project-list {
+  padding-block: 18px 30px;
+}
+
+.th-project-heading h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.th-project-cover,
+.th-project-cover .th-image {
+  background: #efe5d4;
+}
+
+.th-project-content {
+  padding: 13px 15px 15px;
+}
+
+.th-project-name-row h2 {
+  font-weight: 650;
+}
+
+.th-project-enter {
+  border-radius: 999px;
+  background: hsl(177 30% 24% / 0.07);
+  color: var(--zj-teal);
+}
+
+.th-project-filters {
+  background: hsl(177 30% 24% / 0.06);
+}
+
+.th-project-filters button[aria-pressed="true"] {
+  color: var(--zj-teal);
+  background: #fffdf9;
+  box-shadow: 0 2px 8px hsl(176 34% 16% / 0.08);
+}
+
+/* ---------- Editor / plan header ---------- */
+.plan-header {
+  position: relative;
+  background: hsl(40 48% 96% / 0.93);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid hsl(177 24% 20% / 0.13);
+  box-shadow: 0 6px 22px hsl(176 34% 16% / 0.05);
+}
+
+.plan-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--zj-copper) 0%, var(--zj-teal-soft) 46%, transparent 100%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.plan-header-inner {
+  min-height: 62px;
+}
+
+.plan-header-nav {
+  gap: 3px;
+  padding: 4px;
+  background: hsl(177 28% 22% / 0.07);
+  border: 1px solid hsl(177 28% 22% / 0.06);
+}
+
+.plan-header .plan-header-nav button {
+  font-weight: 650;
+}
+
+.plan-header .plan-header-nav button:hover:not(:disabled) {
+  color: var(--zj-teal);
+  background: rgb(255 253 249 / 0.92);
+}
+
+.plan-header .plan-header-nav button:is([aria-current="page"], [aria-expanded="true"]) {
+  background: var(--zj-teal);
+  color: #fff;
+  box-shadow: 0 6px 16px hsl(177 42% 18% / 0.22);
+}
+
+.plan-header .plan-upgrade {
+  background: var(--zj-copper);
+}
+
+.plan-header .plan-upgrade:hover {
+  background: #9b7041;
+}
+
+.source-editor[data-plan-theme="light"] {
+  --shadow-hsl: 176 34% 14%;
+  --line-2: #e2d8c7;
+  --surface: 40 55% 99%;
+  --faint: 176 8% 47%;
+  color-scheme: light;
+}
+
+.source-editor[data-plan-theme="light"] .plan-header .plan-header-nav button {
+  font-weight: 650;
+}
+
+.source-editor[data-plan-theme="dark"] {
+  --base: 176 26% 7%;
+  --surface: 176 22% 10%;
+  --elevated: 176 19% 14%;
+  --border: 176 15% 22%;
+  --input: 176 15% 18%;
+  --ring: 168 46% 56%;
+  --fg: 38 26% 92%;
+  --muted: 176 10% 63%;
+  --faint: 176 9% 53%;
+  --accent: 168 44% 42%;
+  --accent-fg: 176 30% 8%;
+  --warning: 36 78% 58%;
+  --shadow-hsl: 0 0% 0%;
+  --bg: hsl(var(--base));
+  --bg-2: hsl(var(--surface));
+  --bg-3: hsl(var(--elevated));
+  --line: hsl(var(--border));
+  --text: hsl(var(--fg));
+  --dim: hsl(var(--faint));
+  --plan-chrome-bg: hsl(var(--surface));
+  --room-living: 34 20% 17%;
+  --room-kitchen: 160 16% 16%;
+  --room-bath: 192 26% 18%;
+  --room-circulation: 176 10% 16%;
+  --room-utility: 30 14% 17%;
+  --room-other: 180 14% 18%;
+  --plan-floor: 176 10% 12%;
+  --plan-furniture: 176 12% 40%;
+  --plan-furniture-soft: 176 10% 32%;
+  --plan-furniture-wood: 32 12% 26%;
+  --plan-furniture-ink: 176 12% 72%;
+  --plan-furniture-line: 176 10% 54%;
+  --plan-furniture-water: 190 30% 38%;
+}
+
+.source-editor[data-plan-theme="dark"] .th-brand-mark {
+  background: #f6f1e7;
+}
+
+.source-editor[data-plan-theme="dark"] .th-brand strong {
+  color: hsl(var(--fg));
+}
+
+/* ---------- Plan drawing palette ---------- */
+.source-editor,
+.plan-root {
+  --plan-wall: #243f3b;
+  --plan-wall-line: #243f3b;
+  --plan-glass: #4c8e92;
+  --plan-door: #b58552;
+  --plan-stair-accent: #1f4c49;
+  --plan-stair-fill: #e9dfce;
+}
+
+/* ---------- Dialogs / notices ---------- */
+.plan-entry-notice,
+.th-account-dialog {
+  border-radius: 20px;
+  border-color: hsl(177 24% 20% / 0.12);
+  background: var(--zj-surface);
+  box-shadow: 0 26px 70px hsl(176 34% 12% / 0.28);
+}
+
+.plan-entry-notice::backdrop,
+.th-account-dialog::backdrop {
+  background: rgb(8 30 28 / 0.55);
+}
+
+.plan-save-conflict {
+  background: hsl(40 55% 99%);
+  border-bottom-color: hsl(177 24% 20% / 0.1);
+}
+
+.th-guide-dialog {
+  background: #f6f1e7;
+}
+
+.th-guide-dialog::backdrop {
+  background: rgb(8 28 26 / 0.58);
+}
+
+/* ---------- Tutorial / guide ---------- */
+.th-guide-dialog,
+.th-guide-dialog-loading {
+  background: #f6f1e7;
+}
+
+.th-guide-dialog-loading {
+  color: var(--zj-teal);
+}
+
+.th-house-guide-head {
+  background: rgb(255 253 249 / 0.92);
+  border-bottom-color: hsl(177 24% 20% / 0.12);
+}
+
+.th-house-guide-progress button {
+  border-radius: 999px;
+}
+
+.th-house-guide-hint {
+  --guide-tip: #123b38;
+  border-color: #7fa59f;
+  border-radius: 12px;
+  color: #f8f1e5;
+  box-shadow: 0 14px 34px rgb(6 24 22 / 0.4);
+}
+
+.th-guide-hint-heading {
+  color: #d9b88a;
+}
+
+.th-house-guide-wait {
+  border-radius: 12px;
+  background: #123b38;
+}
+
+.th-house-guide-mask span {
+  background: rgb(7 29 27 / 0.62);
+}
+
+.th-house-guide-mask i {
+  border-color: #d9b88a;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #1f4c49, 0 0 16px rgb(199 156 105 / 0.5);
+}
+
+/* ---------- Responsive structural refinements ---------- */
+@media (min-width: 900px) {
+  .th-workbench {
+    --th-gutter: 48px;
+    padding-block: clamp(20px, 9dvh - 55px, 76px) clamp(14px, 5dvh - 24px, 30px);
+  }
+
+  .th-workbench-grid {
+    gap: 24px;
+  }
+
+  .th-workbench-create,
+  .th-workbench-projects {
+    height: 228px;
+    padding: 18px;
+    border-radius: 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .th-workbench-create:hover,
+  .th-workbench-projects:hover {
+    transform: translateY(-2px);
+  }
+
+  .th-workbench-plus {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+  }
+
+  .th-workbench-tag {
+    top: 34px;
+    right: 18px;
+  }
+
+  .th-workbench-copy {
+    inset: auto 70px 18px 20px;
+  }
+
+  .th-workbench-copy h1,
+  .th-workbench-project-link h2 {
+    font-size: 27px;
+  }
+
+  .th-workbench-latest {
+    min-height: 62px;
+  }
+
+  .th-plan-card {
+    padding: 14px 14px 17px;
+  }
+
+  .th-house-guide-progress {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .th-header-actions::before {
+    display: none;
+  }
+
+  .th-brand strong {
+    font-size: 20px;
+  }
+}

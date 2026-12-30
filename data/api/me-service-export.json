@@ -1,0 +1,4 @@
+{
+ "error": "请先开通对应的软件服务",
+ "code": "SOFTWARE_REQUIRED"
+}

@@ -1,0 +1,1395 @@
+{
+  "config": {
+    "schemaVersion": 13,
+    "building": {
+      "widthMm": 8520,
+      "lengthMm": 10520,
+      "floorHeightMm": 3600,
+      "floors": 2,
+      "shape": "L",
+      "cut": {
+        "widthMm": 4800,
+        "depthMm": 1200,
+        "offsetMm": 0
+      },
+      "basement": {
+        "enabled": false,
+        "depthMm": 2500
+      },
+      "footprintRotationDeg": 180
+    },
+    "roof": {
+      "type": "hip",
+      "pitchDeg": 26.56505117707799,
+      "overhangMm": 600
+    },
+    "walls": {
+      "exteriorThicknessMm": 240,
+      "interiorThicknessMm": 240,
+      "bearingThicknessMm": 240,
+      "interiorChoicesMm": [
+        120,
+        240
+      ]
+    },
+    "interiorWalls": [
+      {
+        "id": "f0-bath-north",
+        "floor": 0,
+        "x1Mm": 5660,
+        "y1Mm": 0,
+        "x2Mm": 5660,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f0-bath-south",
+        "floor": 0,
+        "x1Mm": 3800,
+        "y1Mm": 0,
+        "x2Mm": 3800,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f0-bath-east",
+        "floor": 0,
+        "x1Mm": 3800,
+        "y1Mm": 2440,
+        "x2Mm": 4100,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f0-bath-east~1",
+        "floor": 0,
+        "x1Mm": 4100,
+        "y1Mm": 2440,
+        "x2Mm": 5660,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f0-living-west",
+        "floor": 0,
+        "x1Mm": 1200,
+        "y1Mm": 3840,
+        "x2Mm": 4100,
+        "y2Mm": 3840
+      },
+      {
+        "id": "f0-living-west~1",
+        "floor": 0,
+        "x1Mm": 4100,
+        "y1Mm": 3840,
+        "x2Mm": 5780,
+        "y2Mm": 3840
+      },
+      {
+        "id": "f0-bedroom-entry",
+        "floor": 0,
+        "x1Mm": 4100,
+        "y1Mm": 2440,
+        "x2Mm": 4100,
+        "y2Mm": 3840
+      },
+      {
+        "id": "f0-stair-east",
+        "floor": 0,
+        "x1Mm": 6980,
+        "y1Mm": 2620,
+        "x2Mm": 7440,
+        "y2Mm": 2620
+      },
+      {
+        "id": "f0-stair-east~1",
+        "floor": 0,
+        "x1Mm": 7440,
+        "y1Mm": 2620,
+        "x2Mm": 10520,
+        "y2Mm": 2620
+      },
+      {
+        "id": "f0-upper-partition",
+        "floor": 0,
+        "x1Mm": 7440,
+        "y1Mm": 2620,
+        "x2Mm": 7440,
+        "y2Mm": 5440
+      },
+      {
+        "id": "f0-upper-partition~1",
+        "floor": 0,
+        "x1Mm": 7440,
+        "y1Mm": 5440,
+        "x2Mm": 7440,
+        "y2Mm": 7120
+      },
+      {
+        "id": "f0-child-east",
+        "floor": 0,
+        "x1Mm": 7440,
+        "y1Mm": 5440,
+        "x2Mm": 10520,
+        "y2Mm": 5440
+      },
+      {
+        "id": "f1-bath-north",
+        "floor": 1,
+        "x1Mm": 5660,
+        "y1Mm": 0,
+        "x2Mm": 5660,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f1-bath-south",
+        "floor": 1,
+        "x1Mm": 3800,
+        "y1Mm": 0,
+        "x2Mm": 3800,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f1-bath-east",
+        "floor": 1,
+        "x1Mm": 3800,
+        "y1Mm": 2440,
+        "x2Mm": 4100,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f1-bath-east~1",
+        "floor": 1,
+        "x1Mm": 4100,
+        "y1Mm": 2440,
+        "x2Mm": 5660,
+        "y2Mm": 2440
+      },
+      {
+        "id": "f1-living-west",
+        "floor": 1,
+        "x1Mm": 1200,
+        "y1Mm": 3840,
+        "x2Mm": 4100,
+        "y2Mm": 3840
+      },
+      {
+        "id": "f1-living-west~1",
+        "floor": 1,
+        "x1Mm": 4100,
+        "y1Mm": 3840,
+        "x2Mm": 5780,
+        "y2Mm": 3840
+      },
+      {
+        "id": "f1-bedroom-entry",
+        "floor": 1,
+        "x1Mm": 4100,
+        "y1Mm": 2440,
+        "x2Mm": 4100,
+        "y2Mm": 3840
+      },
+      {
+        "id": "f1-stair-east",
+        "floor": 1,
+        "x1Mm": 7100,
+        "y1Mm": 2620,
+        "x2Mm": 10520,
+        "y2Mm": 2620
+      },
+      {
+        "id": "f1-guest-south",
+        "floor": 1,
+        "x1Mm": 7100,
+        "y1Mm": 2620,
+        "x2Mm": 7100,
+        "y2Mm": 5440
+      },
+      {
+        "id": "f1-guest-south~1",
+        "floor": 1,
+        "x1Mm": 7100,
+        "y1Mm": 5440,
+        "x2Mm": 7100,
+        "y2Mm": 8520
+      },
+      {
+        "id": "f1-guest-divider",
+        "floor": 1,
+        "x1Mm": 7100,
+        "y1Mm": 5440,
+        "x2Mm": 10520,
+        "y2Mm": 5440
+      }
+    ],
+    "zoneDividers": [
+      {
+        "id": "living-dining-divider",
+        "floor": 0,
+        "x1Mm": 7440,
+        "y1Mm": 7120,
+        "x2Mm": 7440,
+        "y2Mm": 8520,
+        "thicknessMm": 20
+      }
+    ],
+    "openings": [
+      {
+        "id": "opening-3f92",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "wall",
+        "host": "f0-bath-east~1",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 5030,
+          "y": 2440
+        },
+        "bottomOffset": 0,
+        "width": 900,
+        "height": 2100,
+        "hinge": "end",
+        "swing": "in"
+      },
+      {
+        "id": "opening-3fd7",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "wall",
+        "host": "f0-child-east",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 8010,
+          "y": 5440
+        },
+        "bottomOffset": 0,
+        "width": 900,
+        "height": 2100,
+        "hinge": "start",
+        "swing": "in"
+      },
+      {
+        "id": "opening-3fe0",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "east",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 4760,
+          "y": 0
+        },
+        "bottomOffset": 900,
+        "width": 900,
+        "height": 1500
+      },
+      {
+        "id": "opening-3fee",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "wall",
+        "host": "f0-bedroom-entry",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 4100,
+          "y": 3150
+        },
+        "bottomOffset": 0,
+        "width": 900,
+        "height": 2100,
+        "hinge": "end",
+        "swing": "out"
+      },
+      {
+        "id": "opening-3ff9",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "north",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 10520,
+          "y": 4150
+        },
+        "bottomOffset": 900,
+        "width": 1500,
+        "height": 1500
+      },
+      {
+        "id": "opening-4004",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "north",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 10520,
+          "y": 1250
+        },
+        "bottomOffset": 900,
+        "width": 900,
+        "height": 1500
+      },
+      {
+        "id": "opening-400f",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "east",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 6500,
+          "y": 0
+        },
+        "bottomOffset": 900,
+        "width": 1200,
+        "height": 1500
+      },
+      {
+        "id": "opening-4021",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "north",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 10520,
+          "y": 7620
+        },
+        "bottomOffset": 900,
+        "width": 900,
+        "height": 1500
+      },
+      {
+        "id": "opening-4024",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "edge",
+        "host": "north",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 10520,
+          "y": 6120
+        },
+        "bottomOffset": 0,
+        "width": 1000,
+        "height": 2100,
+        "hinge": "end",
+        "swing": "in"
+      },
+      {
+        "id": "opening-4034",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "south-2",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 0,
+          "y": 1860
+        },
+        "bottomOffset": 900,
+        "width": 2400,
+        "height": 1500
+      },
+      {
+        "id": "opening-403f",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "edge",
+        "host": "south-1",
+        "floor": 0,
+        "anchorPoint": {
+          "x": 1200,
+          "y": 6290
+        },
+        "bottomOffset": 0,
+        "width": 1800,
+        "height": 2100,
+        "hinge": "end",
+        "swing": "in",
+        "entryDoor": true
+      },
+      {
+        "id": "opening-3e83",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "east",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 4760,
+          "y": 0
+        },
+        "bottomOffset": 900,
+        "width": 900,
+        "height": 1500
+      },
+      {
+        "id": "opening-3e8e",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "wall",
+        "host": "f1-bath-east~1",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 5030,
+          "y": 2440
+        },
+        "bottomOffset": 0,
+        "width": 900,
+        "height": 2100,
+        "hinge": "end",
+        "swing": "in"
+      },
+      {
+        "id": "opening-3e9b",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "wall",
+        "host": "f1-bedroom-entry",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 4100,
+          "y": 3150
+        },
+        "bottomOffset": 0,
+        "width": 900,
+        "height": 2100,
+        "hinge": "end",
+        "swing": "out"
+      },
+      {
+        "id": "opening-3eb6",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "wall",
+        "host": "f1-guest-south",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 7100,
+          "y": 4810
+        },
+        "bottomOffset": 0,
+        "width": 900,
+        "height": 2100,
+        "hinge": "end",
+        "swing": "in"
+      },
+      {
+        "id": "opening-3f0e",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "wall",
+        "host": "f1-guest-south~1",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 7100,
+          "y": 6070
+        },
+        "bottomOffset": 0,
+        "width": 900,
+        "height": 2100,
+        "hinge": "start",
+        "swing": "in"
+      },
+      {
+        "id": "opening-3f22",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "north",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 10520,
+          "y": 4150
+        },
+        "bottomOffset": 900,
+        "width": 1500,
+        "height": 1500
+      },
+      {
+        "id": "opening-3f2d",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "north",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 10520,
+          "y": 1250
+        },
+        "bottomOffset": 900,
+        "width": 900,
+        "height": 1500
+      },
+      {
+        "id": "opening-3f38",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "east",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 6500,
+          "y": 0
+        },
+        "bottomOffset": 900,
+        "width": 1200,
+        "height": 1500
+      },
+      {
+        "id": "opening-3f4a",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "north",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 10520,
+          "y": 7040
+        },
+        "bottomOffset": 900,
+        "width": 1800,
+        "height": 1500
+      },
+      {
+        "id": "opening-3f55",
+        "kind": "window",
+        "hostKind": "edge",
+        "host": "south-2",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 0,
+          "y": 1860
+        },
+        "bottomOffset": 900,
+        "width": 2400,
+        "height": 1500
+      },
+      {
+        "id": "opening-3f60",
+        "kind": "door",
+        "doorway": false,
+        "hostKind": "edge",
+        "host": "south-1",
+        "floor": 1,
+        "anchorPoint": {
+          "x": 1200,
+          "y": 6290
+        },
+        "bottomOffset": 0,
+        "width": 2700,
+        "height": 2100,
+        "slidingDoor": true
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room-3c59",
+        "type": "living",
+        "label": "客厅",
+        "floor": 0,
+        "anchor": {
+          "xMm": 3594,
+          "yMm": 5058
+        }
+      },
+      {
+        "id": "room-3c60",
+        "type": "bedroom",
+        "label": "尊亲房",
+        "floor": 0,
+        "anchor": {
+          "xMm": 1870,
+          "yMm": 2792
+        }
+      },
+      {
+        "id": "room-3cf4",
+        "type": "bedroom",
+        "label": "儿童房",
+        "floor": 0,
+        "anchor": {
+          "xMm": 8753,
+          "yMm": 4509
+        }
+      },
+      {
+        "id": "room-3cfc",
+        "type": "dining",
+        "label": "餐厅",
+        "floor": 0,
+        "anchor": {
+          "xMm": 9272,
+          "yMm": 7328
+        }
+      },
+      {
+        "id": "room-3d03",
+        "type": "bathroom",
+        "label": "公卫",
+        "floor": 0,
+        "anchor": {
+          "xMm": 4988,
+          "yMm": 1124
+        }
+      },
+      {
+        "id": "room-3d2e",
+        "type": "living",
+        "label": "起居厅",
+        "floor": 1,
+        "anchor": {
+          "xMm": 3491,
+          "yMm": 5162
+        }
+      },
+      {
+        "id": "room-3d35",
+        "type": "bedroom",
+        "label": "主卧",
+        "floor": 1,
+        "anchor": {
+          "xMm": 1870,
+          "yMm": 2792
+        }
+      },
+      {
+        "id": "room-3da6",
+        "type": "bedroom",
+        "label": "客房",
+        "floor": 1,
+        "anchor": {
+          "xMm": 8756,
+          "yMm": 7177
+        }
+      },
+      {
+        "id": "room-3dad",
+        "type": "bedroom",
+        "label": "客房",
+        "floor": 1,
+        "anchor": {
+          "xMm": 8756,
+          "yMm": 4369
+        }
+      },
+      {
+        "id": "room-3e21",
+        "type": "bathroom",
+        "label": "公卫",
+        "floor": 1,
+        "anchor": {
+          "xMm": 4988,
+          "yMm": 1124
+        }
+      }
+    ],
+    "stairs": [
+      {
+        "id": "stairs-1",
+        "floor": 0,
+        "wall": "north",
+        "anchorPoint": {
+          "x": 10520,
+          "y": 1250
+        },
+        "widthMm": 2500,
+        "depthMm": 4740,
+        "turn": "three-flight"
+      }
+    ],
+    "terraces": [
+      {
+        "id": "leisure-terrace",
+        "kind": "terrace",
+        "floor": 1,
+        "wall": "south-1",
+        "anchorPoint": {
+          "x": 960,
+          "y": 6480
+        },
+        "length": 4560,
+        "depth": 2225,
+        "roof": "none",
+        "supportColumns": true,
+        "railingStyle": "aluminum"
+      }
+    ],
+    "style": "xinzhongshi",
+    "limits": null,
+    "facadeDecor": [
+      {
+        "id": "nc22-casing-opening-3fe0",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3fe0"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-3ff9",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3ff9"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-4004",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-4004"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-400f",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-400f"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-4021",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-4021"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-4034",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-4034"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-3e83",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3e83"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-3f22",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3f22"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-3f2d",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3f2d"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-3f38",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3f38"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-3f4a",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3f4a"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-casing-opening-3f55",
+        "kind": "casing",
+        "host": {
+          "type": "window",
+          "openingId": "opening-3f55"
+        },
+        "dimensions": {
+          "frame": 120,
+          "depth": 80
+        },
+        "label": "新中式窗套"
+      },
+      {
+        "id": "nc22-front-panel",
+        "kind": "panel",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-south-2"
+        },
+        "dimensions": {
+          "width": 2400,
+          "height": 2100,
+          "offset": 1860,
+          "bottom": 3000,
+          "depth": 80
+        },
+        "label": "前立面上下窗间竖纹饰面",
+        "spanFloors": true
+      },
+      {
+        "id": "nc22-corner-13",
+        "kind": "column",
+        "host": {
+          "type": "corner",
+          "wallIds": [
+            "edge-f0-east",
+            "edge-f0-north"
+          ]
+        },
+        "dimensions": {
+          "width": 650,
+          "crossWidth": 650,
+          "depth": 150,
+          "bottom": 0,
+          "topInset": 725
+        },
+        "label": "新中式造型角柱"
+      },
+      {
+        "id": "nc22-corner-14",
+        "kind": "column",
+        "host": {
+          "type": "corner",
+          "wallIds": [
+            "edge-f0-west-1",
+            "edge-f0-north"
+          ]
+        },
+        "dimensions": {
+          "width": 650,
+          "crossWidth": 650,
+          "depth": 150,
+          "bottom": 0,
+          "topInset": 725
+        },
+        "label": "新中式造型角柱"
+      },
+      {
+        "id": "nc22-corner-15",
+        "kind": "column",
+        "host": {
+          "type": "corner",
+          "wallIds": [
+            "edge-f0-west-1",
+            "edge-f0-south-1"
+          ]
+        },
+        "dimensions": {
+          "width": 650,
+          "crossWidth": 650,
+          "depth": 150,
+          "bottom": 0,
+          "topInset": 725
+        },
+        "label": "新中式造型角柱"
+      },
+      {
+        "id": "nc22-corner-16",
+        "kind": "column",
+        "host": {
+          "type": "corner",
+          "wallIds": [
+            "edge-f0-west-2",
+            "edge-f0-south-2"
+          ]
+        },
+        "dimensions": {
+          "width": 650,
+          "crossWidth": 650,
+          "depth": 150,
+          "bottom": 0,
+          "topInset": 725
+        },
+        "label": "新中式造型角柱"
+      },
+      {
+        "id": "nc22-corner-17",
+        "kind": "column",
+        "host": {
+          "type": "corner",
+          "wallIds": [
+            "edge-f0-east",
+            "edge-f0-south-2"
+          ]
+        },
+        "dimensions": {
+          "width": 650,
+          "crossWidth": 650,
+          "depth": 150,
+          "bottom": 0,
+          "topInset": 725
+        },
+        "label": "新中式造型角柱"
+      },
+      {
+        "id": "nc22-eave-edge-f1-west-1",
+        "kind": "eave",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-west-1"
+        },
+        "dimensions": {},
+        "label": "主屋深色挑檐"
+      },
+      {
+        "id": "nc22-nc22-paint-band-edge-f1-west-1",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-west-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-paint-band"
+      },
+      {
+        "id": "nc22-nc22-main-pattern-edge-f1-west-1",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-west-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-main-pattern"
+      },
+      {
+        "id": "nc22-eave-edge-f1-east",
+        "kind": "eave",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-east"
+        },
+        "dimensions": {},
+        "label": "主屋深色挑檐"
+      },
+      {
+        "id": "nc22-nc22-paint-band-edge-f1-east",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-east"
+        },
+        "dimensions": {},
+        "assetId": "nc22-paint-band"
+      },
+      {
+        "id": "nc22-nc22-main-pattern-edge-f1-east",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-east"
+        },
+        "dimensions": {},
+        "assetId": "nc22-main-pattern"
+      },
+      {
+        "id": "nc22-eave-edge-f1-north",
+        "kind": "eave",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-north"
+        },
+        "dimensions": {},
+        "label": "主屋深色挑檐"
+      },
+      {
+        "id": "nc22-nc22-paint-band-edge-f1-north",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-north"
+        },
+        "dimensions": {},
+        "assetId": "nc22-paint-band"
+      },
+      {
+        "id": "nc22-nc22-main-pattern-edge-f1-north",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-north"
+        },
+        "dimensions": {},
+        "assetId": "nc22-main-pattern"
+      },
+      {
+        "id": "nc22-eave-edge-f1-south-1",
+        "kind": "eave",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-south-1"
+        },
+        "dimensions": {},
+        "label": "主屋深色挑檐"
+      },
+      {
+        "id": "nc22-nc22-paint-band-edge-f1-south-1",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-south-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-paint-band"
+      },
+      {
+        "id": "nc22-nc22-main-pattern-edge-f1-south-1",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-south-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-main-pattern"
+      },
+      {
+        "id": "nc22-eave-edge-f1-west-2",
+        "kind": "eave",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-west-2"
+        },
+        "dimensions": {},
+        "label": "主屋深色挑檐"
+      },
+      {
+        "id": "nc22-nc22-paint-band-edge-f1-west-2",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-west-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-paint-band"
+      },
+      {
+        "id": "nc22-nc22-main-pattern-edge-f1-west-2",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-west-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-main-pattern"
+      },
+      {
+        "id": "nc22-eave-edge-f1-south-2",
+        "kind": "eave",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-south-2"
+        },
+        "dimensions": {},
+        "label": "主屋深色挑檐"
+      },
+      {
+        "id": "nc22-nc22-paint-band-edge-f1-south-2",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-south-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-paint-band"
+      },
+      {
+        "id": "nc22-nc22-main-pattern-edge-f1-south-2",
+        "kind": "source",
+        "host": {
+          "type": "eave",
+          "edgeId": "edge-f1-south-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-main-pattern"
+      },
+      {
+        "id": "nc22-nc22-plinth-edge-f0-north",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-north"
+        },
+        "dimensions": {},
+        "assetId": "nc22-plinth"
+      },
+      {
+        "id": "nc22-nc22-base-band-edge-f0-north",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-north"
+        },
+        "dimensions": {},
+        "assetId": "nc22-base-band"
+      },
+      {
+        "id": "nc22-nc22-plinth-edge-f0-west-1",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-west-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-plinth"
+      },
+      {
+        "id": "nc22-nc22-base-band-edge-f0-west-1",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-west-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-base-band"
+      },
+      {
+        "id": "nc22-nc22-plinth-edge-f0-south-1",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-south-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-plinth"
+      },
+      {
+        "id": "nc22-nc22-base-band-edge-f0-south-1",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-south-1"
+        },
+        "dimensions": {},
+        "assetId": "nc22-base-band"
+      },
+      {
+        "id": "nc22-nc22-plinth-edge-f0-west-2",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-west-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-plinth"
+      },
+      {
+        "id": "nc22-nc22-base-band-edge-f0-west-2",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-west-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-base-band"
+      },
+      {
+        "id": "nc22-nc22-plinth-edge-f0-south-2",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-south-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-plinth"
+      },
+      {
+        "id": "nc22-nc22-base-band-edge-f0-south-2",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-south-2"
+        },
+        "dimensions": {},
+        "assetId": "nc22-base-band"
+      },
+      {
+        "id": "nc22-nc22-plinth-edge-f0-east",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-east"
+        },
+        "dimensions": {},
+        "assetId": "nc22-plinth"
+      },
+      {
+        "id": "nc22-nc22-base-band-edge-f0-east",
+        "kind": "source",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-east"
+        },
+        "dimensions": {},
+        "assetId": "nc22-base-band"
+      },
+      {
+        "id": "nc22-balcony-railing",
+        "kind": "source",
+        "host": {
+          "type": "platform",
+          "floor": 1,
+          "platformId": "leisure-terrace",
+          "side": "frame"
+        },
+        "dimensions": {},
+        "assetId": "nc22-balcony-railing"
+      },
+      {
+        "id": "porch-steps-leisure-porch",
+        "kind": "steps",
+        "host": {
+          "type": "wall",
+          "floor": 0,
+          "wallId": "edge-f0-south-1"
+        },
+        "dimensions": {
+          "width": 4560,
+          "height": 450,
+          "platformWidth": 1625,
+          "treadWidth": 300,
+          "stepCount": 3,
+          "offset": 2040
+        }
+      },
+      {
+        "id": "nc22-nc22-porch-column-start",
+        "kind": "source",
+        "host": {
+          "type": "platform",
+          "floor": 1,
+          "platformId": "leisure-terrace",
+          "side": "start",
+          "support": true
+        },
+        "dimensions": {},
+        "assetId": "nc22-porch-column"
+      },
+      {
+        "id": "nc22-nc22-porch-lamp-start",
+        "kind": "source",
+        "host": {
+          "type": "platform",
+          "floor": 1,
+          "platformId": "leisure-terrace",
+          "side": "start",
+          "support": true,
+          "face": "front"
+        },
+        "dimensions": {
+          "bottom": 1090
+        },
+        "assetId": "nc22-porch-lamp"
+      },
+      {
+        "id": "nc22-nc22-porch-column-end",
+        "kind": "source",
+        "host": {
+          "type": "platform",
+          "floor": 1,
+          "platformId": "leisure-terrace",
+          "side": "end",
+          "support": true
+        },
+        "dimensions": {},
+        "assetId": "nc22-porch-column"
+      },
+      {
+        "id": "nc22-nc22-porch-lamp-end",
+        "kind": "source",
+        "host": {
+          "type": "platform",
+          "floor": 1,
+          "platformId": "leisure-terrace",
+          "side": "end",
+          "support": true,
+          "face": "front"
+        },
+        "dimensions": {
+          "bottom": 1090
+        },
+        "assetId": "nc22-porch-lamp"
+      }
+    ],
+    "facadeFinish": {
+      "wallColor": "#ede2d6",
+      "foundationColor": "#373333",
+      "roofColor": "#53616a",
+      "frameColor": "#393939",
+      "doorColor": "#292722",
+      "trimColor": "#594f4f",
+      "roofCovering": "metal-tile"
+    },
+    "layoutId": "HJ-single",
+    "furniture": {},
+    "brief": {
+      "floors": 2,
+      "areaRange": "160-220",
+      "bedrooms": 5,
+      "presetId": "HJ-single"
+    }
+  }
+}

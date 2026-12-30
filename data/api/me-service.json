@@ -1,0 +1,38 @@
+{
+ "access": {
+  "personalPlan": null,
+  "tier": "free",
+  "features": [],
+  "projectLimit": 3,
+  "seats": 1,
+  "expiresAt": null,
+  "needsPassword": false,
+  "online": true,
+  "brand": null,
+  "logo": null,
+  "managed": false,
+  "owner": false
+ },
+ "profile": null,
+ "plans": [
+  {
+   "id": "11c7afb8-f978-461f-b49d-ece0b5c4c3e9",
+   "code": "free",
+   "name": "免费体验版",
+   "priceFen": 0,
+   "days": 365,
+   "seats": 1,
+   "points": 0,
+   "projectLimit": 3,
+   "features": [],
+   "enabled": true,
+   "revision": 1
+  }
+ ],
+ "invites": [],
+ "company": null,
+ "canManage": false,
+ "people": [],
+ "projects": [],
+ "pending": []
+}

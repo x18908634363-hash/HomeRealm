@@ -1,0 +1,9 @@
+GSAP 3.13.0
+https://gsap.com
+
+Copyright 2025, GreenSock. All rights reserved.
+Subject to the terms of https://gsap.com/standard-license.
+
+The minified copy in site/assets/vendor/gsap.min.js retains its original
+license header. The HomeRealm MIT license does not apply to GSAP; GSAP
+remains under the GreenSock Standard License.

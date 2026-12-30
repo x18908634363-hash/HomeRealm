@@ -1,0 +1,1194 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Garden (deal 3/3, seed self-built-house-workspace-floor-2985·91b14c14·2026-12-30·r0; brand palette kept, copper as annotation, leaf green as action)
+ * nav: kept left brand rail, set as an ink band · footer: kept copyright line on paper · signature: the live plan sheet on warm paper, framed by ink and copper · states: loading, empty, error, full
+ * axes: light/roman-serif/chromatic-green · posture: committed · contrast: pass · redesign: restyle · copy: verbatim · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, a restyle keeps the six structural axes; the change is carried by voice, surface and the ink frame */
+/* Hallmark · waive 80 · the 300px hero mark is /assets/brand-mark.svg, the user's own logo · the 筑境 house mark is brand material, not a drawn filler illustration */
+/* Hallmark · answered F4 · copper fill is the one primary action; ink fills in this layer are the outline hover, a selected option and a danger action */
+/* Hallmark · answered F7 · the top-rule sheet is the app's single panel recipe, reused for toolbars, wells and panels by design */
+/* Hallmark · dropped the old teal-glow gradients, lifted-card hovers and glass shadows · the theme's flat paper and two rule weights replace them */
+
+@font-face {
+  font-family: "Vollkorn";
+  src: url("/fonts/vollkorn-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-500-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-600-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Han Serif SC";
+  src: url("/fonts/source-han-serif-sc-heavy.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* Legacy HSL slots, so every panel still reading the app's original tokens lands on the new palette. */
+:root,
+:root[data-theme="light"] {
+  --base: 40 55% 91%;
+  --paper: 40 55% 91%;
+  --surface: 43 100% 99%;
+  --elevated: 38 47% 87%;
+  --border: 38 27% 74%;
+  --input: 38 47% 87%;
+  --ring: 140 32% 27%;
+  --fg: 175 49% 15%;
+  --muted: 155 9% 40%;
+  --faint: 155 8% 53%;
+  --accent: 140 32% 27%;
+  --accent-fg: 41 67% 95%;
+  --info: 172 30% 24%;
+  --danger: 7 62% 33%;
+  --danger-fg: 41 67% 95%;
+  --success: 140 32% 27%;
+  --success-fg: 41 67% 95%;
+  --warning: 28 58% 30%;
+  --warning-fg: 41 67% 95%;
+  --hairline: 175 49% 15%;
+  --shadow-hsl: 175 49% 15%;
+}
+
+:where(.th-shell, .source-editor, .mbr) {
+  --th-paper-tone: 40 55% 91%;
+  --th-soft-tone: 38 47% 87%;
+  --th-line-tone: 38 27% 74%;
+  --th-tint-tone: 36 39% 83%;
+  --th-ink-tone: 175 49% 15%;
+  --th-muted-tone: 155 9% 40%;
+  --th-accent-tone: 140 32% 27%;
+  --th-paper: var(--color-paper);
+  --th-soft: var(--color-paper-2);
+  --th-surface: var(--color-sheet);
+  --th-line: var(--color-rule);
+  --th-tint: var(--color-paper-3);
+  --th-ink: var(--color-ink);
+  --th-muted: var(--color-muted);
+  --th-accent: var(--color-accent);
+  --zj-ink: var(--color-ink);
+  --zj-teal: var(--color-ink);
+  --zj-teal-deep: var(--color-ink);
+  --zj-teal-soft: var(--color-ink-2);
+  --zj-copper: var(--color-copper);
+  --zj-copper-light: var(--color-copper-soft);
+  --zj-sand: var(--color-paper-2);
+  --zj-sand-deep: var(--color-paper-3);
+  --zj-line: var(--color-rule);
+  --zj-surface: var(--color-sheet);
+}
+
+/* ---------- Foundation ---------- */
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: var(--leading-body);
+}
+
+.th-shell,
+.th-guide-page,
+.source-editor,
+.mbr,
+.th-guide-dialog,
+.th-house-guide {
+  font-family: var(--font-body);
+  color: var(--color-ink-2);
+}
+
+.th-shell:not(.th-guide-page) {
+  background: var(--color-paper) !important;
+}
+
+.th-main {
+  background: var(--color-paper);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  color: var(--color-ink);
+}
+
+.th-shell :is(h1, h2, h3),
+.th-guide-page :is(h1, h2, h3),
+.source-editor :is(h1, h2, h3),
+.th-guide-dialog :is(h1, h2, h3),
+.th-house-guide :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  line-height: 1.2;
+  text-wrap: balance;
+  font-synthesis: none;
+}
+
+.th-shell :is(h1, h2, h3) :is(strong, b),
+.source-editor :is(h1, h2, h3) :is(strong, b) {
+  font-weight: inherit;
+}
+
+.th-shell :is(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible,
+.th-guide-page :is(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible,
+.source-editor :is(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible,
+.th-guide-dialog :is(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: var(--rule-bar) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Labels stay in the sans face, lower style, untracked. */
+.th-shell :is(.th-chip, .th-workbench-tag, .th-facade-card-action, .th-project-enter, .th-project-caption, .th-plan-labels > .th-chip),
+.source-editor :is(.plan-eagle-label, .plan-header-nav span, .plan-header-end span) {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Shell: ink brand rail on the paper field ---------- */
+.th-shell:not(.th-guide-page) > .th-header {
+  background: var(--color-ink) !important;
+  border-right: var(--rule-hair) solid var(--color-ink);
+  border-bottom: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.th-shell:not(.th-guide-page) > .th-header::before {
+  height: var(--rule-bar);
+  background: var(--color-copper);
+  opacity: 0.85;
+}
+
+.th-shell:not(.th-guide-page) > .th-header::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 16px;
+  bottom: 156px;
+  width: 200px;
+  height: 150px;
+  background: url("/assets/brand-mark.svg") center / contain no-repeat;
+  filter: brightness(0) invert(0.95);
+  opacity: 0.08;
+  transform: none;
+  pointer-events: none;
+}
+
+.th-shell:not(.th-guide-page) .th-brand strong {
+  color: var(--color-on-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--display-weight);
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+.th-shell:not(.th-guide-page) .th-brand small {
+  color: var(--color-copper-soft);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 1100px) {
+  .th-shell:not(.th-guide-page) .th-brand strong {
+    font-size: var(--text-3xl);
+  }
+
+  .th-shell:not(.th-guide-page) .th-brand small {
+    font-size: var(--text-sm);
+  }
+}
+
+.th-shell:not(.th-guide-page) .th-brand-mark {
+  filter: brightness(0) invert(0.95);
+  opacity: 0.96;
+}
+
+.th-shell:not(.th-guide-page) .th-header-actions {
+  border-top: var(--rule-hair) solid color-mix(in srgb, var(--color-on-ink) 18%, transparent);
+}
+
+.th-shell:not(.th-guide-page) .th-header-actions::before {
+  color: var(--color-on-ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.th-shell:not(.th-guide-page) .th-header-actions .th-button,
+.th-shell:not(.th-guide-page) .th-header-actions > button,
+.th-shell:not(.th-guide-page) .th-header-actions > a,
+.th-shell:not(.th-guide-page) .th-header-actions button.th-fullscreen {
+  background: transparent !important;
+  border-color: color-mix(in srgb, var(--color-on-ink) 26%, transparent) !important;
+  color: var(--color-on-ink) !important;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-header-actions .th-button:hover,
+.th-shell:not(.th-guide-page) .th-header-actions > button:hover,
+.th-shell:not(.th-guide-page) .th-header-actions > a:hover,
+.th-shell:not(.th-guide-page) .th-header-actions button.th-fullscreen:hover {
+  background: color-mix(in srgb, var(--color-on-ink) 12%, transparent) !important;
+  color: var(--color-paper) !important;
+}
+
+.th-shell:not(.th-guide-page) .th-header :is(a, button, [tabindex]):focus-visible {
+  outline-color: var(--color-copper-soft);
+}
+
+.th-shell:not(.th-guide-page) > .th-footer {
+  background: var(--color-paper);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-muted);
+  letter-spacing: 0;
+}
+
+/* ---------- Shared surfaces and controls ---------- */
+.th-shell :is(a, button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.th-shell :is(.th-panel, .th-plan-card, .th-showcase-card) {
+  background: var(--color-sheet);
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.th-shell .th-showcase-card {
+  background: transparent;
+  border-top: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.th-shell .th-plan-card {
+  background: transparent;
+  border-top: 0;
+  border-radius: 0;
+}
+
+.th-shell .th-icon-tile {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-accent);
+  box-shadow: none;
+}
+
+.th-shell .th-chip {
+  background: transparent;
+  color: var(--color-ink-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.th-shell :is(.th-button, .th-choice, .th-round-button, .th-icon-button, .th-back) {
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.th-shell .th-button {
+  border-color: transparent;
+  color: var(--color-ink);
+}
+
+.th-shell :is(.th-button-outline, .th-button-soft) {
+  background: transparent;
+  border-color: var(--color-muted);
+  color: var(--color-ink);
+}
+
+.th-shell :is(.th-button-outline, .th-button-soft):not(:disabled):hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.th-shell :is(.th-button-primary, .th-button.th-primary) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.th-shell :is(.th-button-primary, .th-button.th-primary):not(:disabled):hover {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+
+.th-shell .th-button-danger {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-accent-ink);
+}
+
+.th-shell .th-choice {
+  border: var(--rule-hair) solid var(--color-muted);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.th-shell .th-choice:not([aria-pressed="true"]):hover {
+  background: var(--tint-moss);
+  border-color: var(--color-ink);
+}
+
+.th-shell .th-choice[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.th-shell :is(.th-button, .th-choice, .th-round-button, .th-icon-button, .th-back):active:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.th-shell :is(.th-button, .th-choice, .th-round-button, .th-icon-button, .th-back):disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.th-shell :is(input, select, textarea):disabled {
+  cursor: not-allowed;
+  background: var(--color-paper-2);
+  opacity: 0.6;
+}
+
+.th-shell :is(.th-input, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+  background-color: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.th-shell :is(.th-input, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea):focus {
+  border-color: var(--color-ink);
+  outline: var(--rule-bar) solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.th-shell .th-input-group {
+  background: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.th-shell .th-input-group:focus-within {
+  border-color: var(--color-ink);
+  outline: var(--rule-bar) solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.th-shell .th-plan-action {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-copper);
+  text-decoration-thickness: var(--rule-hair);
+  text-underline-offset: 0.18em;
+}
+
+.th-shell .th-plan-action:hover {
+  text-decoration-thickness: var(--rule-bar);
+}
+
+.th-shell .th-project-enter {
+  background: transparent;
+  border-radius: 0;
+  color: var(--color-ink);
+  box-shadow: inset 0 calc(var(--rule-hair) * -1) 0 var(--color-copper);
+  padding-inline: 0;
+}
+
+.th-shell .th-project-link:is(:hover, :focus-visible) .th-project-enter {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+/* Drop the arrow icons glued to text actions. */
+.th-shell :is(.th-showcase-body .th-button, .th-facade-card-action, .th-project-enter, .th-intake-actions .th-button, .th-plan-action) > svg {
+  display: none;
+}
+
+/* Shared framed photo plates. */
+.th-shell :is(.th-showcase-cover, .th-project-cover, .th-facade-card) {
+  border-radius: var(--radius-card);
+  outline: var(--rule-hair) solid var(--color-rule);
+  outline-offset: -1px;
+  overflow: hidden;
+}
+
+.th-shell :is(.th-showcase-cover, .th-project-cover, .th-facade-card) img {
+  filter: contrast(1.04) saturate(0.94);
+}
+
+.th-shell :is(.th-plan-cover, .th-blank-plan .th-plan-cover) {
+  border-radius: var(--radius-card);
+  outline: var(--rule-hair) solid var(--color-rule);
+  outline-offset: -1px;
+  background: var(--color-sheet);
+  box-shadow: none;
+}
+
+/* ---------- Home ---------- */
+.th-shell:not(.th-guide-page) .th-workbench-create {
+  background: var(--color-paper-2) !important;
+  color: var(--color-ink);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-create:hover,
+.th-shell:not(.th-guide-page) .th-workbench-projects:hover {
+  transform: none;
+}
+
+.th-shell:not(.th-guide-page) :is(.th-workbench-create, .th-workbench-projects) {
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-create > svg {
+  display: none;
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-create::before {
+  content: "";
+  position: absolute;
+  right: var(--space-xl);
+  top: 50%;
+  width: 300px;
+  height: 225px;
+  translate: 0 -50%;
+  background: url("/assets/brand-mark.svg") center / contain no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-plus {
+  background: transparent;
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-tag {
+  background: transparent;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-ink-2);
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-copy h1 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-copy p {
+  color: var(--color-ink-2);
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-create .th-workbench-arrow {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-projects {
+  background: var(--color-sheet);
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-latest {
+  background: transparent;
+  border: 0;
+  border-left: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0;
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-latest > span:last-child:not(:first-child) {
+  color: var(--color-accent);
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-project-link .th-workbench-arrow {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-muted);
+}
+
+.th-guide-page .th-workbench-project-link p,
+.th-shell:not(.th-guide-page) .th-showcase-body > div > span {
+  color: var(--color-muted);
+}
+
+.th-shell:not(.th-guide-page) .th-showcase-heading h2::before {
+  width: var(--rule-bar);
+  height: 0.95em;
+  border-radius: 0;
+  background: var(--color-copper);
+}
+
+.th-shell:not(.th-guide-page) .th-showcase-body h3 {
+  font-size: var(--text-xl);
+}
+
+.th-shell:not(.th-guide-page) .th-workbench-projects .th-project-name-row h2,
+.th-shell:not(.th-guide-page) .th-workbench-project-link h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+}
+
+/* ---------- Plan chooser ---------- */
+.th-shell:not(.th-guide-page) .th-layout-notice {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: 0;
+  padding: var(--space-sm) 0 0;
+}
+
+.th-shell:not(.th-guide-page) .th-plan-card:not(.th-blank-plan):hover,
+.th-shell:not(.th-guide-page) .th-plan-card:not(.th-blank-plan)[data-selected="true"] {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-plan-card:not(.th-blank-plan):hover .th-plan-cover,
+.th-shell:not(.th-guide-page) .th-plan-card:not(.th-blank-plan)[data-selected="true"] .th-plan-cover {
+  outline: var(--rule-bar) solid var(--color-accent);
+}
+
+.th-shell:not(.th-guide-page) .th-plan-labels > .th-chip {
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-plan-card[data-selected="true"] .th-plan-labels > .th-chip:first-child {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* ---------- Project list ---------- */
+.th-shell:not(.th-guide-page) .th-project-toolbar {
+  background: var(--color-paper) !important;
+  border-top: 0;
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.th-shell:not(.th-guide-page) .th-project-card {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-project-cover {
+  width: 248px;
+  border-radius: var(--radius-card);
+}
+
+.th-shell:not(.th-guide-page) .th-project-cover .th-image {
+  background: var(--color-paper-2);
+}
+
+.th-shell:not(.th-guide-page) .th-project-filters {
+  background: transparent;
+}
+
+.th-shell:not(.th-guide-page) .th-project-filters button[aria-pressed="true"] {
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  box-shadow: inset 0 calc(var(--rule-hair) * -1) 0 var(--color-copper);
+}
+
+/* ---------- Intake ---------- */
+.th-shell:not(.th-guide-page) .th-intake-heading {
+  background: var(--color-ink);
+  border-top: var(--rule-bar) solid var(--color-copper);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  color: var(--color-on-ink);
+}
+
+.th-shell:not(.th-guide-page) .th-intake-heading h1 {
+  color: var(--color-on-ink);
+}
+
+.th-shell:not(.th-guide-page) .th-intake-heading p {
+  color: var(--color-on-ink-2);
+}
+
+.th-shell:not(.th-guide-page) .th-intake-heading .th-icon-tile {
+  color: var(--color-copper-soft);
+  border: var(--rule-hair) solid color-mix(in srgb, var(--color-on-ink) 22%, transparent);
+  border-radius: var(--radius-card);
+  background: transparent;
+}
+
+.th-shell:not(.th-guide-page) .th-intake-form {
+  background: var(--color-sheet);
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+/* ---------- Appearance ---------- */
+.th-shell:not(.th-guide-page) :is(.th-parameters, .th-facade) {
+  background: var(--color-sheet);
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-facade-card {
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-facade-card-action {
+  background: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-muted);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+.th-shell:not(.th-guide-page) .th-facade-card-action:is(:hover, :focus-visible) {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.th-shell .th-page-heading p {
+  color: var(--color-muted);
+}
+
+/* ---------- Dialogs, tutorial and the guide page ---------- */
+.th-guide-dialog,
+.th-guide-dialog-loading {
+  background: var(--color-paper);
+}
+
+.th-guide-dialog-loading {
+  color: var(--color-ink);
+}
+
+.plan-entry-notice,
+.th-account-dialog {
+  background: var(--color-sheet);
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.plan-save-conflict {
+  background: var(--color-paper);
+  border-bottom-color: var(--color-rule);
+}
+
+.th-guide-dialog::backdrop,
+.plan-entry-notice::backdrop,
+.th-account-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 62%, transparent);
+}
+
+.th-guide-page {
+  background: var(--color-paper);
+}
+
+body .th-house-guide-head {
+  background: var(--color-paper);
+  border-bottom-color: var(--color-rule);
+}
+
+body .th-house-guide-head :is(h1, h2, strong) {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+}
+
+body .th-house-guide-progress button {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+body .th-house-guide-hint {
+  --guide-tip: var(--color-ink);
+  border-color: var(--color-copper-soft);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  box-shadow: none;
+}
+
+body .th-guide-hint-heading {
+  color: var(--color-copper-soft);
+}
+
+body .th-house-guide-wait {
+  background: var(--color-ink);
+  border-radius: var(--radius-card);
+}
+
+body .th-house-guide-mask span {
+  background: color-mix(in srgb, var(--color-ink) 66%, transparent);
+}
+
+body .th-house-guide-mask i {
+  border-color: var(--color-copper-soft);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-ink);
+}
+
+/* ---------- Editor: an ink frame around a paper sheet ---------- */
+@media (min-width: 1180px) {
+  .source-editor {
+    background: var(--color-paper);
+  }
+
+  .source-editor::before {
+    background: var(--color-ink);
+    border-right: 0;
+    box-shadow: none;
+  }
+
+  .source-editor > .plan-header {
+    background: var(--color-ink) !important;
+    color: var(--color-on-ink);
+    border-bottom: var(--rule-hair) solid var(--color-ink);
+    box-shadow: none;
+  }
+
+  .source-editor > .plan-header::before {
+    height: var(--rule-bar);
+    background: var(--color-copper);
+    opacity: 0.85;
+  }
+
+  .source-editor > .plan-header :is(button, a),
+  .source-editor > .plan-header .plan-header-project-name,
+  .source-editor > .plan-header .plan-header-save-status {
+    color: var(--color-on-ink);
+  }
+
+  .source-editor > .plan-header :is(button, a):hover {
+    color: var(--color-copper-soft);
+  }
+
+  .source-editor > .plan-header :is(button, a):focus-visible {
+    outline-color: var(--color-copper-soft);
+  }
+
+  .source-editor .plan-header-project .th-brand-mark {
+    filter: brightness(0) invert(0.95);
+    opacity: 0.96;
+  }
+
+  .source-editor .plan-header-project-name {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .source-editor .plan-header-nav {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .source-editor .plan-header-nav::before,
+  .source-editor .plan-header-end::before {
+    color: var(--color-copper-soft);
+    font-family: var(--font-body);
+    letter-spacing: 0;
+  }
+
+  .source-editor .plan-header .plan-header-nav button {
+    color: var(--color-on-ink-2);
+    border-radius: var(--radius-pill);
+    min-height: 38px;
+  }
+
+  .source-editor .plan-header .plan-header-nav button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-on-ink) 12%, transparent);
+    color: var(--color-paper);
+  }
+
+  .source-editor .plan-header .plan-header-nav button:is([aria-current="page"], [aria-expanded="true"]) {
+    background: var(--color-sheet);
+    color: var(--color-ink);
+    box-shadow: none;
+  }
+
+  .source-editor .plan-header-end {
+    gap: var(--space-xs);
+  }
+
+  .source-editor .plan-header-end > .th-button,
+  .source-editor .plan-header-end > .th-guide-trigger,
+  .source-editor .plan-header-end > button.th-fullscreen {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--color-on-ink) 26%, transparent);
+    color: var(--color-on-ink);
+    box-shadow: none;
+    border-radius: var(--radius-pill);
+  }
+
+  .source-editor .plan-header-end > .th-button:hover,
+  .source-editor .plan-header-end > .th-guide-trigger:hover,
+  .source-editor .plan-header-end > button.th-fullscreen:hover {
+    background: color-mix(in srgb, var(--color-on-ink) 12%, transparent);
+    color: var(--color-paper);
+  }
+
+  .source-editor .plan-header-end > .th-button:focus-visible,
+  .source-editor .plan-header-end > .th-guide-trigger:focus-visible,
+  .source-editor .plan-header-end > button.th-fullscreen:focus-visible {
+    outline-color: var(--color-copper-soft);
+  }
+
+  .source-editor .plan-header-end .plan-header-design b {
+    color: var(--color-copper-soft);
+  }
+
+  .source-editor > .edit-layout {
+    background: var(--color-paper);
+  }
+
+  .source-editor .plan-stage .plan-tool-rail.panel,
+  .source-editor .plan-stage .plan-tool-selection-sheet,
+  .source-editor .plan-stage .plan-tool-add-popover,
+  .source-editor .plan-stage .plan-tool-dock-popover,
+  .source-editor .elevation-dock,
+  .source-editor .plan-tutorial-card,
+  .source-editor .plan-metrics-bar {
+    background: var(--color-sheet) !important;
+    border: var(--rule-hair) solid var(--color-rule) !important;
+    border-top: var(--rule-bar) solid var(--color-rule-2) !important;
+    border-radius: var(--radius-card) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .source-editor .plan-stage .plan-zoom,
+  .source-editor .elevation-zoom {
+    background: var(--color-sheet);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    box-shadow: none;
+  }
+
+  .source-editor .plan-stage .plan-furniture-card:not(.compact) {
+    background: var(--color-sheet) !important;
+    border: var(--rule-hair) solid var(--color-rule) !important;
+    border-top: var(--rule-bar) solid var(--color-rule-2) !important;
+    border-radius: var(--radius-card) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .source-editor .plan-stage .plan-mini-preview .eagle-body {
+    background: var(--color-sheet);
+    border: var(--rule-hair) solid var(--color-muted);
+    border-radius: var(--radius-card) !important;
+    box-shadow: none !important;
+    transition: none;
+  }
+
+  .source-editor .plan-stage .plan-mini-preview:hover .eagle-body {
+    transform: none;
+    box-shadow: none !important;
+  }
+
+  .source-editor .plan-miniature-open {
+    border-radius: var(--radius-card);
+  }
+
+  .source-editor .plan-miniature-corner {
+    border-radius: var(--radius-card);
+    background: var(--color-sheet);
+  }
+
+  .source-editor .plan-eagle-label {
+    background: var(--color-sheet);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    color: var(--color-ink);
+    box-shadow: none;
+    font-family: var(--font-body);
+    letter-spacing: 0;
+  }
+
+  .source-editor .plan-eagle-label svg {
+    color: var(--color-accent);
+  }
+
+  .source-editor .plan-stage .plan-floor-reference-controls {
+    border-radius: var(--radius-card);
+  }
+
+  .source-editor .elevation-style-card {
+    border-color: var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-sheet);
+    box-shadow: none;
+  }
+
+  .source-editor .elevation-style-sidebar {
+    background: var(--color-paper);
+    border-left: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .source-editor .elevation-view-tools,
+  .source-editor .elevation-workspace {
+    --elevation-shadow: none;
+  }
+
+  .source-editor .plan-header ::selection,
+  .source-editor::selection {
+    background: color-mix(in oklab, var(--color-copper-soft) 30%, transparent);
+    color: var(--color-paper);
+  }
+}
+
+@media (max-width: 1179px) {
+  .source-editor .plan-tool-rail,
+  .source-editor .plan-tool-selection-sheet,
+  .source-editor .plan-tool-add-popover,
+  .source-editor .plan-tool-dock-popover,
+  .source-editor .plan-furniture-card,
+  .source-editor .elevation-dock,
+  .source-editor .elevation-style-sidebar,
+  .source-editor .plan-tutorial-card {
+    box-shadow: none;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* ---------- Empty states, form wells and secondary controls ---------- */
+.th-shell .th-empty {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0;
+  color: var(--color-muted);
+}
+
+.th-shell:not(.th-guide-page) .th-intake-group {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0;
+}
+
+.th-shell:not(.th-guide-page) .th-intake-group legend {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.th-shell:not(.th-guide-page) .th-dimension-stepper {
+  background: transparent;
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-card);
+}
+
+.th-shell:not(.th-guide-page) .th-dimension-stepper button {
+  border-radius: var(--radius-card);
+}
+
+.th-shell:not(.th-guide-page) .th-style-note {
+  background: transparent;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0;
+  color: var(--color-muted);
+}
+
+.th-shell:not(.th-guide-page) .th-size-summary {
+  background: var(--color-paper-2);
+  border-radius: var(--radius-card);
+}
+
+.th-shell:not(.th-guide-page) .th-layout-page > .th-layout-notice {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: var(--rule-hair) solid var(--color-rule-2) !important;
+  border-radius: 0 !important;
+}
+
+/* Raise previously-rounded editor chrome into the same paper-and-rule language. */
+.source-editor .plan-floor-reference-controls {
+  background: var(--color-paper) !important;
+  border: var(--rule-hair) solid var(--color-rule) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.source-editor .plan-floor-reference-controls button {
+  border-radius: var(--radius-card);
+}
+
+.source-editor :is(.plan-zoom, .elevation-zoom) {
+  background: var(--color-sheet) !important;
+  border: var(--rule-hair) solid var(--color-rule) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.source-editor .plan-zoom > button + button::before {
+  background: var(--color-rule);
+}
+
+.source-editor .elevation-view-button {
+  background: var(--color-sheet);
+  border-color: var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.source-editor .elevation-style-sidebar {
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  box-shadow: none;
+}
+
+.source-editor .elevation-style-header {
+  border-bottom-color: var(--color-rule);
+}
+
+.source-editor .elevation-style-header h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+}
+
+.source-editor .elevation-style-card .elevation-style-apply {
+  border-radius: var(--radius-pill);
+}
+
+.source-editor .elevation-style-card .elevation-style-apply:hover:not(:disabled) {
+  background: var(--color-accent-2);
+  filter: none;
+}
+
+.source-editor .plan-header .plan-scheme-trigger,
+.source-editor .plan-header-back,
+.source-editor .plan-header-history .plan-header-icon {
+  color: inherit;
+}
+
+@media (max-width: 1099px) {
+  .th-shell:not(.th-guide-page) > .th-header::after {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .th-shell:not(.th-guide-page) .th-workbench-create::before {
+    width: 210px;
+    height: 158px;
+    opacity: 0.1;
+  }
+}
+
+/* Press feedback is driven by GSAP (motion.js); only those controls opt in to a compositor hint. */
+.th-button,
+.th-choice,
+.th-facade-card-action,
+.th-project-enter,
+.plan-header-nav button,
+.plan-header-end button {
+  will-change: transform;
+}
+
+/* ---------- Motion fallbacks ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .th-shell *,
+  .th-shell *::before,
+  .th-shell *::after,
+  .source-editor *,
+  .source-editor *::before,
+  .source-editor *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
